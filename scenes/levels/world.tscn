@@ -1,0 +1,206 @@
+[gd_scene format=3 uid="uid://0wmfrkrlsenr"]
+
+[sub_resource type="Gradient" id="Gradient_xqnsq"]
+colors = PackedColorArray(0, 0.3758598, 0.14311916, 1, 0.2919262, 0.57792586, 0, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_tsias"]
+frequency = 0.0553
+fractal_octaves = 6
+fractal_gain = -0.005
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_7k8c1"]
+noise = SubResource("FastNoiseLite_tsias")
+color_ramp = SubResource("Gradient_xqnsq")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lfyvx"]
+albedo_texture = SubResource("NoiseTexture2D_7k8c1")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_w2p53"]
+material = SubResource("StandardMaterial3D_lfyvx")
+size = Vector2(75, 75)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xqnsq"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_tsias"]
+material = SubResource("StandardMaterial3D_xqnsq")
+size = Vector3(25, 1, 25)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7k8c1"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_lfyvx"]
+material = SubResource("StandardMaterial3D_7k8c1")
+size = Vector3(23, 1, 23)
+
+[sub_resource type="BoxMesh" id="BoxMesh_w2p53"]
+size = Vector3(1, 0.5, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7xgas"]
+size = Vector3(0.8, 0.5, 0.8)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_gy5pc"]
+top_radius = 0.4
+bottom_radius = 0.4
+height = 4.0
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0lift"]
+sky_top_color = Color(0.8655769, 0.8910907, 0.92537236, 1)
+sky_horizon_color = Color(0.81443465, 0.65975577, 0.4424865, 1)
+ground_bottom_color = Color(0, 0, 0, 1)
+ground_horizon_color = Color(0.8156863, 0.65882355, 0.44313726, 1)
+sun_angle_max = 90.0
+
+[sub_resource type="Sky" id="Sky_dp8al"]
+sky_material = SubResource("ProceduralSkyMaterial_0lift")
+
+[sub_resource type="Environment" id="Environment_f1v6p"]
+background_mode = 2
+sky = SubResource("Sky_dp8al")
+
+[sub_resource type="QuadMesh" id="QuadMesh_xqnsq"]
+flip_faces = true
+size = Vector2(2, 2)
+
+[node name="World" type="Node3D" unique_id=702531013]
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=873096277]
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+stretch_shrink = 6
+mouse_target = true
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=380705769]
+size = Vector2i(320, 213)
+
+[node name="MeshesTests" type="Node" parent="SubViewportContainer/SubViewport" unique_id=2145753496]
+
+[node name="Ground" type="MeshInstance3D" parent="SubViewportContainer/SubViewport/MeshesTests" unique_id=89782944]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.017721176, -2.3841858e-07, -0.0013494492)
+mesh = SubResource("PlaneMesh_w2p53")
+
+[node name="Temple" type="Node" parent="SubViewportContainer/SubViewport/MeshesTests" unique_id=1880945194]
+
+[node name="BaseGround" type="MeshInstance3D" parent="SubViewportContainer/SubViewport/MeshesTests/Temple" unique_id=1970717752]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("BoxMesh_tsias")
+
+[node name="BaseGround2" type="MeshInstance3D" parent="SubViewportContainer/SubViewport/MeshesTests/Temple" unique_id=1501244377]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1623893, -0.02799654)
+mesh = SubResource("BoxMesh_lfyvx")
+
+[node name="Pilar" type="Node3D" parent="SubViewportContainer/SubViewport/MeshesTests/Temple" unique_id=790447634]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 10)
+
+[node name="PilarBaseBottom" type="MeshInstance3D" parent="SubViewportContainer/SubViewport/MeshesTests/Temple/Pilar" unique_id=1738891885]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9052644, 0)
+mesh = SubResource("BoxMesh_w2p53")
+
+[node name="PilarBaseTop" type="MeshInstance3D" parent="SubViewportContainer/SubViewport/MeshesTests/Temple/Pilar" unique_id=2025856759]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.320491, 0)
+mesh = SubResource("BoxMesh_w2p53")
+
+[node name="PilarBaseBottomSmall" type="MeshInstance3D" parent="SubViewportContainer/SubViewport/MeshesTests/Temple/Pilar" unique_id=1002094366]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1425953, 0)
+mesh = SubResource("BoxMesh_7xgas")
+
+[node name="PilarBaseTopSmall" type="MeshInstance3D" parent="SubViewportContainer/SubViewport/MeshesTests/Temple/Pilar" unique_id=1804857475]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.0972595, 0)
+mesh = SubResource("BoxMesh_7xgas")
+
+[node name="Center" type="MeshInstance3D" parent="SubViewportContainer/SubViewport/MeshesTests/Temple/Pilar" unique_id=54224581]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.1388865, 0)
+mesh = SubResource("CylinderMesh_gy5pc")
+
+[node name="Pilar2" type="Node3D" parent="SubViewportContainer/SubViewport/MeshesTests/Temple" unique_id=1303504283]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, -10)
+
+[node name="PilarBaseBottom" type="MeshInstance3D" parent="SubViewportContainer/SubViewport/MeshesTests/Temple/Pilar2" unique_id=1398850669]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9052644, 0)
+mesh = SubResource("BoxMesh_w2p53")
+
+[node name="PilarBaseTop" type="MeshInstance3D" parent="SubViewportContainer/SubViewport/MeshesTests/Temple/Pilar2" unique_id=109716768]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.320491, 0)
+mesh = SubResource("BoxMesh_w2p53")
+
+[node name="PilarBaseBottomSmall" type="MeshInstance3D" parent="SubViewportContainer/SubViewport/MeshesTests/Temple/Pilar2" unique_id=2034728938]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1425953, 0)
+mesh = SubResource("BoxMesh_7xgas")
+
+[node name="PilarBaseTopSmall" type="MeshInstance3D" parent="SubViewportContainer/SubViewport/MeshesTests/Temple/Pilar2" unique_id=446234006]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.0972595, 0)
+mesh = SubResource("BoxMesh_7xgas")
+
+[node name="Center" type="MeshInstance3D" parent="SubViewportContainer/SubViewport/MeshesTests/Temple/Pilar2" unique_id=1337030224]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.1388865, 0)
+mesh = SubResource("CylinderMesh_gy5pc")
+
+[node name="Pilar3" type="Node3D" parent="SubViewportContainer/SubViewport/MeshesTests/Temple" unique_id=530616385]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0, -10)
+
+[node name="PilarBaseBottom" type="MeshInstance3D" parent="SubViewportContainer/SubViewport/MeshesTests/Temple/Pilar3" unique_id=526907563]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9052644, 0)
+mesh = SubResource("BoxMesh_w2p53")
+
+[node name="PilarBaseTop" type="MeshInstance3D" parent="SubViewportContainer/SubViewport/MeshesTests/Temple/Pilar3" unique_id=363440239]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.320491, 0)
+mesh = SubResource("BoxMesh_w2p53")
+
+[node name="PilarBaseBottomSmall" type="MeshInstance3D" parent="SubViewportContainer/SubViewport/MeshesTests/Temple/Pilar3" unique_id=327227566]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1425953, 0)
+mesh = SubResource("BoxMesh_7xgas")
+
+[node name="PilarBaseTopSmall" type="MeshInstance3D" parent="SubViewportContainer/SubViewport/MeshesTests/Temple/Pilar3" unique_id=883872797]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.0972595, 0)
+mesh = SubResource("BoxMesh_7xgas")
+
+[node name="Center" type="MeshInstance3D" parent="SubViewportContainer/SubViewport/MeshesTests/Temple/Pilar3" unique_id=319778510]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.1388865, 0)
+mesh = SubResource("CylinderMesh_gy5pc")
+
+[node name="Pilar4" type="Node3D" parent="SubViewportContainer/SubViewport/MeshesTests/Temple" unique_id=492138067]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0, 10)
+
+[node name="PilarBaseBottom" type="MeshInstance3D" parent="SubViewportContainer/SubViewport/MeshesTests/Temple/Pilar4" unique_id=1071835903]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9052644, 0)
+mesh = SubResource("BoxMesh_w2p53")
+
+[node name="PilarBaseTop" type="MeshInstance3D" parent="SubViewportContainer/SubViewport/MeshesTests/Temple/Pilar4" unique_id=1955245259]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.320491, 0)
+mesh = SubResource("BoxMesh_w2p53")
+
+[node name="PilarBaseBottomSmall" type="MeshInstance3D" parent="SubViewportContainer/SubViewport/MeshesTests/Temple/Pilar4" unique_id=1869560874]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1425953, 0)
+mesh = SubResource("BoxMesh_7xgas")
+
+[node name="PilarBaseTopSmall" type="MeshInstance3D" parent="SubViewportContainer/SubViewport/MeshesTests/Temple/Pilar4" unique_id=1429761372]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.0972595, 0)
+mesh = SubResource("BoxMesh_7xgas")
+
+[node name="Center" type="MeshInstance3D" parent="SubViewportContainer/SubViewport/MeshesTests/Temple/Pilar4" unique_id=878409322]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.1388865, 0)
+mesh = SubResource("CylinderMesh_gy5pc")
+
+[node name="Enviroment" type="Node" parent="SubViewportContainer/SubViewport" unique_id=1546788948]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="SubViewportContainer/SubViewport/Enviroment" unique_id=789307673]
+transform = Transform3D(-0.8660254, -0.50000006, -2.1855696e-08, 0, -4.371139e-08, 1, -0.50000006, 0.8660254, 3.7855173e-08, 0, 0, 0)
+visible = false
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="SubViewportContainer/SubViewport/Enviroment" unique_id=415840580]
+environment = SubResource("Environment_f1v6p")
+
+[node name="Camera" type="Node" parent="SubViewportContainer/SubViewport" unique_id=480938388]
+
+[node name="Camera3D" type="Camera3D" parent="SubViewportContainer/SubViewport/Camera" unique_id=1705663602]
+transform = Transform3D(0.70710677, -0.579228, 0.4055798, 0, 0.57357645, 0.81915206, -0.70710677, -0.579228, 0.4055798, 7.3051004, 18.081518, 7.3051004)
+projection = 1
+size = 30.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="SubViewportContainer/SubViewport/Camera/Camera3D" unique_id=1173051902]
+extra_cull_margin = 16384.0
+mesh = SubResource("QuadMesh_xqnsq")
